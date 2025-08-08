@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopPrime - E-Commerce Product</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; 
+            padding: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #f6f9fc;
+        }
+        .header {
+            background: #273c75;
+            color: #fff;
+            padding: 18px 0 0 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .header-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 1.8px;
+            font-weight: 600;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px auto 12px auto;
+            max-width: 410px;
+            background: #fff;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(34,70,175,0.08);
+        }
+        .search-bar input {
+            border: none;
+            padding: 8px 10px;
+            flex: 1;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-bar button {
+            background: #487eb0;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-bar button:hover { background: #192a56; }
+        .banner {
+            width: 100%;
+            max-height: 200px;
+            overflow: hidden;
+        }
+        .banner img {
+            width: 60%;
+            min-height: 200px;
+            max-height: 365px;
+            object-fit: cover;
+            border-radius: 0 0 15px 15px;
+        }
+        .main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .welcome-section {
+            background: #f5f6fa;
+            padding: 25px 12px 18px 12px;
+            border-radius: 12px;
+            margin-top: -60px;
+            box-shadow: 0 8px 32px rgba(44, 62, 80, 0.05);
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+        .welcome-section h1 {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+            color: #353b48;
+        }
+        .welcome-section p {
+            font-size: 1.09rem;
+            color: #636e72;
+            margin-bottom: 6px;
+        }
+
+        /* Product card */
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            box-shadow: 0 7px 20px rgba(30,130,230,0.07);
+            max-width: 690px;
+            margin: 28px auto 38px auto;
+            padding: 21px 18px 28px 18px;
+            gap: 2vw;
+        }
+        .product-image {
+            flex-basis: 235px;
+            width: 235px;
+            height: 500px;
+            background: #dff9fb;
+            border-radius: 11px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-image img {
+            width: 100%;
+            height: 500%;
+            object-fit: contain;
+            border-radius: 11px;
+            background: #f5f6fb;
+        }
+        .product-info {
+            flex: 1 1 280px;
+            min-width: 220px;
+            text-align: left;
+            margin-top: 8px;
+        }
+        .product-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.29rem;
+            font-weight: bold;
+            color: #273c75;
+            margin-bottom: 4px;
+            letter-spacing: 0.2px;
+        }
+        .price {
+            color: #009432;
+            font-weight: bold;
+            font-size: 1.23rem;
+            margin-bottom: 10px;
+        }
+        .product-desc {
+            font-size: 1.03rem;
+            margin-bottom: 10px;
+            color: #444;
+        }
+        .features-list {
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+            padding-left: 17px;
+        }
+        .cart-btn {
+            background: linear-gradient(135deg, #0097e6, #00b894);
+            border: none;
+            color: #fff;
+            padding: 10px 25px;
+            font-size: 1.07rem;
+            border-radius: 8px;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.22s, transform 0.14s;
+            box-shadow: 0 2px 10px rgba(44,104,255,0.11);
+        }
+        .cart-btn:hover {
+            background: linear-gradient(135deg, #192a56, #00b894);
+            transform: scale(1.06);
+        }
+        /* Gallery section */
+        .feature-gallery-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 4.19rem;
+            margin: 9px 0 18px 0;
+            color: #273c75;
+            letter-spacing: 0.6px;
+            text-align: center;
+        }
+        .gallery-grid {
+            margin-top: 7px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 16px;
+        }
+        .feature-card {
+            background: #f1f2f6;
+            border-radius: 10px;
+            box-shadow: 200px 300px 500px rgba(100,120,160,0.07);
+            padding: 12px 10px 16px 10px;
+            text-align: center;
+            transition: box-shadow 0.12s, transform 0.11s;
+            cursor: pointer;
+        }
+        .feature-card:hover {
+            box-shadow: 0 6px 18px rgba(30,130,230,0.13);
+            transform: translateY(-2px) scale(1.04);
+        }
+        .feature-card img {
+            width: 100%;
+            max-width: 600px;
+            max-height: 900px;
+            margin-bottom: 9px;
+            border-radius: 7px;
+            object-fit: cover;
+        }
+        .feature-card .desc {
+            font-size: 0.99rem;
+            color: #273c75;
+            margin-top: 2px;
+        }
+        /* Footer */
+        .footer {
+            background: #273c75;
+            color: #fff;
+            text-align: center;
+            padding: 18px 0 7px 0;
+            font-size: 1rem;
+            border-radius: 0 0 15px 15px;
+            margin: 48px auto 0 auto;
+        }
+        @media (max-width:600px) {
+            .main { padding: 16px 2vw; }
+            .welcome-section { padding: 13px 3vw 9px 3vw; }
+            .product-card { flex-direction: column; align-items: center; padding: 10px 4vw 20px 4vw;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and search bar -->
+    <div class="header">
+        <div class="header-title">ShopPrime</div>
+        <form class="search-bar" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Search products...">
+            <button type="submit">&#128269;</button>
+        </form>
+    </div>
+
+    <!-- Banner image -->
+    <div class="banner">
+        <img src="d:\Users\Hp\Downloads\headset.jpeg" 
+             alt="E-commerce banner">
+    </div>
+
+    <!-- Page main content -->
+    <div class="main">
+        <!-- Welcome/intro section -->
+        <section class="welcome-section">
+            <h1>Welcome to ShopPrime!</h1>
+            <p>Your one-stop shop for the latest and greatest products. Enjoy great deals, fast shipping, and quality service with every order.<br>Shop with confidence!</p>
+        </section>
+        <!-- Main product card -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="d:\Users\Hp\Downloads\boat headset.jpeg" alt="Sample product">
+            </div>
+            <div class="product-info">
+                <div class="product-title">boat headset</div>
+                <div class="price">₹3000</div>
+                <div class="product-desc">
+                  
+                </div>
+                <ul class="features-list">
+                    <li>100% natural &amp; chemical-free</li>
+                    <li>Long-lasting and eco-friendly</li>
+                    <li>Ships pan India</li>
+                </ul>
+                <button class="cart-btn">Add to Cart</button>
+            </div>
+        </div>
+        <!-- Related products gallery -->
+        <div class="feature-gallery-title">You may also like</div>
+        <div class="gallery-grid">
+            <div class="feature-card">
+                <img src="d:\Users\Hp\Downloads\headset.jpeg" alt="Product 1">
+                <div class="desc">headset</div>
+            </div>
+            <div class="feature-card">
+                <img src="d:\Users\Hp\Downloads\still-life-wireless-cyberpunk-headphones.jpg" alt="Product 2">
+                <div class="desc">cyberpunk</div>
+            </div>
+            <div class="feature-card">
+                <img src="d:\Users\Hp\Downloads\earphones ecommerce.jpeg" alt="Product 3">
+                <div class="desc">earphones ecommerce</div>
+            </div>
+            <div class="feature-card">
+                <img src="d:\Users\Hp\Downloads\61FSJbnM3rL._AC_UY218_.jpeg" alt="Product 4">
+                <div class="desc"> wireless bluetooth</div>
+            </div>
+            <div class="feature-card">
+                <img src="d:\Users\Hp\Downloads\gamingheadset.jpeg" alt="Product 5">
+                <div class="desc">gaming headset</div>
+            </div>
+            <div class="feature-card">
+                <img src="d:\Users\Hp\Downloads\61faDMBMdmL._AC_UY218_.jpeg" alt="Product 6">
+                <div class="desc">boat </div>
+                .product-image {
+}
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 ShopPrime &nbsp; | &nbsp; 
+        <div class="Contact: support@shopprime.com"
+    </div>
+    </div>
+</body>
+</html>
